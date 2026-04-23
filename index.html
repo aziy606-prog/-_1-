@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auth</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #1abc9c, #2ecc71);
+}
+
+.container {
+    background: #f2f2f2;
+    padding: 30px;
+    border-radius: 20px;
+    width: 300px;
+    text-align: center;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    border: none;
+    background: #dfe6ed;
+    font-size: 14px;
+    outline: none;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: black;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #333;
+}
+
+.divider {
+    margin: 20px 0;
+    height: 1px;
+    background: #ccc;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Регистрация -->
+    <input type="text" id="regUsername" placeholder="Username">
+    <input type="email" id="regEmail" placeholder="Email">
+    <input type="password" id="regPassword" placeholder="Password">
+    <button onclick="register()">Создать</button>
+
+    <div class="divider"></div>
+
+    <!-- Вход -->
+    <input type="text" id="loginUsername" placeholder="Username">
+    <input type="password" id="loginPassword" placeholder="Password">
+    <button onclick="login()">Войти</button>
+
+</div>
+
+<script>
+// РЕГИСТРАЦИЯ
+function register() {
+    const username = document.getElementById('regUsername').value;
+    const email = document.getElementById('regEmail').value;
+    const password = document.getElementById('regPassword').value;
+
+    if (!username || !email || !password) {
+        alert("Заполни все поля!");
+        return;
+    }
+
+    const user = {
+        username: username,
+        email: email,
+        password: password
+    };
+
+    localStorage.setItem("user", JSON.stringify(user));
+
+    // переход
+    window.location.href = "profile.html";
+}
+
+// ВХОД
+function login() {
+    const username = document.getElementById('loginUsername').value;
+    const password = document.getElementById('loginPassword').value;
+
+    const user = JSON.parse(localStorage.getItem("user"));
+
+    if (!user) {
+        alert("Сначала зарегистрируйся!");
+        return;
+    }
+
+    if (username === user.username && password === user.password) {
+        window.location.href = "profile.html";
+    } else {
+        alert("Неверный логин или пароль!");
+    }
+}
+</script>
+
+</body>
+</html>
